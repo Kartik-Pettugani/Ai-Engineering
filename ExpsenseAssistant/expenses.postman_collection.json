@@ -1,0 +1,310 @@
+{
+  "info": {
+    "name": "Smart Expense Assistant",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:3004"
+    }
+  ],
+  "item": [
+    {
+      "name": "Total",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/expenses/chat",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"prompt\": \"How much have I spent?\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Total', function () {",
+              "  pm.response.to.have.status(200);",
+              "  const body = pm.response.json();",
+              "  pm.expect(Object.keys(body)).to.eql(['response']);",
+              "  pm.expect(body.response).to.match(/13,?500/);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Food",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/expenses/chat",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"prompt\": \"How much did I spend on food?\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Food', function () {",
+              "  pm.response.to.have.status(200);",
+              "  const body = pm.response.json();",
+              "  pm.expect(Object.keys(body)).to.eql(['response']);",
+              "  pm.expect(body.response).to.match(/2,?200/);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Highest",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/expenses/chat",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"prompt\": \"Which category is highest?\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Highest', function () {",
+              "  pm.response.to.have.status(200);",
+              "  const body = pm.response.json();",
+              "  pm.expect(Object.keys(body)).to.eql(['response']);",
+              "  pm.expect(body.response).to.match(/shopping/i);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Budget",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/expenses/chat",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"prompt\": \"How much budget remains?\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Budget', function () {",
+              "  pm.response.to.have.status(200);",
+              "  const body = pm.response.json();",
+              "  pm.expect(Object.keys(body)).to.eql(['response']);",
+              "  pm.expect(body.response).to.match(/6,?500/);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Purchase",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/expenses/chat",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"prompt\": \"Can I spend another INR 8,000?\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Purchase', function () {",
+              "  pm.response.to.have.status(200);",
+              "  const body = pm.response.json();",
+              "  pm.expect(Object.keys(body)).to.eql(['response']);",
+              "  pm.expect(body.response).to.match(/1,?500/);",
+              "  pm.expect(body.response).to.match(/over|exceed|short/i);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Suggestions",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/expenses/chat",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"prompt\": \"How can I reduce expenses?\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Suggestions', function () {",
+              "  pm.response.to.have.status(200);",
+              "  const body = pm.response.json();",
+              "  pm.expect(Object.keys(body)).to.eql(['response']);",
+              "  pm.expect(body.response).to.match(/shopping/i);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Unknown",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/expenses/chat",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"prompt\": \"How much did I spend on rent?\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Unknown', function () {",
+              "  pm.response.to.have.status(200);",
+              "  const body = pm.response.json();",
+              "  pm.expect(Object.keys(body)).to.eql(['response']);",
+              "  pm.expect(body.response).to.match(/no |not |haven.t|don.t/i);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Combined",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/expenses/chat",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"prompt\": \"Where am I spending the most money and how much budget is left?\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Combined', function () {",
+              "  pm.response.to.have.status(200);",
+              "  const body = pm.response.json();",
+              "  pm.expect(Object.keys(body)).to.eql(['response']);",
+              "  pm.expect(body.response).to.match(/shopping/i);",
+              "  pm.expect(body.response).to.match(/6,?500/);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Invalid prompt",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/expenses/chat",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"prompt\": \" \"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Invalid prompt', function () {",
+              "  pm.response.to.have.status(400);",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
