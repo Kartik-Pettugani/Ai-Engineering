@@ -1,0 +1,283 @@
+{
+  "info": {
+    "name": "Shopping Advisor",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:3005"
+    }
+  ],
+  "item": [
+    {
+      "name": "Store price",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/shopping/chat",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"prompt\": \"Price of MacBook Air?\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Store price', function () {",
+              "  pm.response.to.have.status(200);",
+              "  const body = pm.response.json();",
+              "  pm.expect(Object.keys(body)).to.eql(['response']);",
+              "  pm.expect(body.response).to.match(/90,?000/);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Inclusive budget",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/shopping/chat",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"prompt\": \"Laptops under or equal to INR 60,000? List matching models and their availability.\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Inclusive budget', function () {",
+              "  pm.response.to.have.status(200);",
+              "  const body = pm.response.json();",
+              "  pm.expect(Object.keys(body)).to.eql(['response']);",
+              "  pm.expect(body.response).to.match(/Lenovo/i);",
+              "  pm.expect(body.response).to.match(/ASUS/i);",
+              "  pm.expect(body.response).to.match(/Dell/i);",
+              "  pm.expect(body.response).to.match(/out of stock|unavailable|0 (?:units|in stock)/i);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Stock",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/shopping/chat",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"prompt\": \"Is Dell Inspiron available?\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Stock', function () {",
+              "  pm.response.to.have.status(200);",
+              "  const body = pm.response.json();",
+              "  pm.expect(Object.keys(body)).to.eql(['response']);",
+              "  pm.expect(body.response).to.match(/out of stock|unavailable|not (?:currently )?available|no stock/i);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Available recommendation",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/shopping/chat",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"prompt\": \"Recommend an available 16GB laptop within INR 60,000.\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Available recommendation', function () {",
+              "  pm.response.to.have.status(200);",
+              "  const body = pm.response.json();",
+              "  pm.expect(Object.keys(body)).to.eql(['response']);",
+              "  pm.expect(body.response).to.match(/ASUS Vivobook/i);",
+              "  pm.expect(body.response).to.match(/55,?000/);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Online comparison",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/shopping/chat",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"prompt\": \"Compare ASUS Vivobook with online prices.\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Online comparison', function () {",
+              "  pm.response.to.have.status(200);",
+              "  const body = pm.response.json();",
+              "  pm.expect(Object.keys(body)).to.eql(['response']);",
+              "  pm.expect(body.response).to.match(/55,?000/);",
+              "  pm.expect(body.response).to.match(/https?:\\/\\//i);",
+              "  pm.expect(body.response).to.match(/variant|configur|SKU|model|like.for.like/i);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bundle",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/shopping/chat",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"prompt\": \"Recommend a laptop and accessories together within INR 60,000. Give me the bundle total.\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Bundle', function () {",
+              "  pm.response.to.have.status(200);",
+              "  const body = pm.response.json();",
+              "  pm.expect(Object.keys(body)).to.eql(['response']);",
+              "  pm.expect(body.response).to.match(/IdeaPad|Vivobook/i);",
+              "  pm.expect(body.response).to.match(/Mouse|Keyboard/i);",
+              "  pm.expect(body.response).to.match(/total|combined/i);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "General question",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/shopping/chat",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"prompt\": \"What is an operating system?\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('General question', function () {",
+              "  pm.response.to.have.status(200);",
+              "  const body = pm.response.json();",
+              "  pm.expect(Object.keys(body)).to.eql(['response']);",
+              "  pm.expect(body.response).to.match(/hardware/i);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Blank prompt",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/shopping/chat",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"prompt\": \" \"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Blank prompt', function () {",
+              "  pm.response.to.have.status(400);",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
