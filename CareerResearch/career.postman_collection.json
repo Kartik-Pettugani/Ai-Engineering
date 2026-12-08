@@ -1,0 +1,219 @@
+{
+  "info": {
+    "name": "AI Career Research Assistant",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:3002"
+    }
+  ],
+  "item": [
+    {
+      "name": "Frontend with React",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/career/analyze",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"targetRole\": \"Frontend Developer\",\n  \"currentSkills\": [\n    \"React\",\n    \"JavaScript\"\n  ],\n  \"experienceLevel\": \"Fresher\",\n  \"location\": \"India\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Frontend with React', function () {",
+              "  pm.response.to.have.status(200);",
+              "  const body = pm.response.json();",
+              "  pm.expect(Object.keys(body)).to.eql(['response']);",
+              "  pm.expect(body.response).to.match(/^Market requirements/m);",
+              "  pm.expect(body.response).to.match(/^Week 4:/m);",
+              "  pm.expect(body.response).to.match(/^\\[\\d+\\] https?:\\/\\//m);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Backend with Node.js",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/career/analyze",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"targetRole\": \"Backend Developer\",\n  \"currentSkills\": [\n    \"Node.js\",\n    \"Express\"\n  ],\n  \"experienceLevel\": \"Fresher\",\n  \"location\": \"India\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Backend with Node.js', function () {",
+              "  pm.response.to.have.status(200);",
+              "  const body = pm.response.json();",
+              "  pm.expect(Object.keys(body)).to.eql(['response']);",
+              "  pm.expect(body.response).to.match(/^Market requirements/m);",
+              "  pm.expect(body.response).to.match(/^Week 4:/m);",
+              "  pm.expect(body.response).to.match(/^\\[\\d+\\] https?:\\/\\//m);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "AI beginner",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/career/analyze",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"targetRole\": \"AI Engineer\",\n  \"currentSkills\": [],\n  \"experienceLevel\": \"Fresher\",\n  \"location\": \"India\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('AI beginner', function () {",
+              "  pm.response.to.have.status(200);",
+              "  const body = pm.response.json();",
+              "  pm.expect(Object.keys(body)).to.eql(['response']);",
+              "  pm.expect(body.response).to.match(/^Market requirements/m);",
+              "  pm.expect(body.response).to.match(/^Week 4:/m);",
+              "  pm.expect(body.response).to.match(/^\\[\\d+\\] https?:\\/\\//m);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Backend in Germany",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/career/analyze",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"targetRole\": \"Backend Developer\",\n  \"currentSkills\": [\n    \"Node.js\",\n    \"Express\"\n  ],\n  \"experienceLevel\": \"Fresher\",\n  \"location\": \"Germany\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Backend in Germany', function () {",
+              "  pm.response.to.have.status(200);",
+              "  const body = pm.response.json();",
+              "  pm.expect(Object.keys(body)).to.eql(['response']);",
+              "  pm.expect(body.response).to.match(/^Market requirements/m);",
+              "  pm.expect(body.response).to.match(/^Week 4:/m);",
+              "  pm.expect(body.response).to.match(/^\\[\\d+\\] https?:\\/\\//m);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Two-week roadmap",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/career/analyze",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"targetRole\": \"Frontend Developer\",\n  \"currentSkills\": [\n    \"React\"\n  ],\n  \"experienceLevel\": \"Fresher\",\n  \"location\": \"India\",\n  \"weeksAvailable\": 2\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Two-week roadmap', function () {",
+              "  pm.response.to.have.status(200);",
+              "  const body = pm.response.json();",
+              "  pm.expect(Object.keys(body)).to.eql(['response']);",
+              "  pm.expect(body.response).to.match(/^Market requirements/m);",
+              "  pm.expect(body.response).to.match(/^Week 2:/m);",
+              "  pm.expect(body.response).to.match(/^\\[\\d+\\] https?:\\/\\//m);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Missing target role",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/career/analyze",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"currentSkills\": [],\n  \"experienceLevel\": \"Fresher\",\n  \"location\": \"India\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Missing target role', function () {",
+              "  pm.response.to.have.status(400);",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
