@@ -1,0 +1,313 @@
+{
+  "info": {
+    "name": "University Helpdesk",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:3003"
+    }
+  ],
+  "item": [
+    {
+      "name": "Library entry",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/helpdesk/chat",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"prompt\": \"Can I enter the library at 9 PM?\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Library entry', function () {",
+              "  pm.response.to.have.status(200);",
+              "  const body = pm.response.json();",
+              "  pm.expect(Object.keys(body)).to.eql(['response']);",
+              "  pm.expect(body.response).to.match(/yes|within|can enter|is open/i);",
+              "  pm.expect(body.response).to.match(/10\\s*(?:p\\.?m|:00\\s*pm)|22:00/i);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Library paraphrase",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/helpdesk/chat",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"prompt\": \"How late can I stay in the reading room?\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Library paraphrase', function () {",
+              "  pm.response.to.have.status(200);",
+              "  const body = pm.response.json();",
+              "  pm.expect(Object.keys(body)).to.eql(['response']);",
+              "  pm.expect(body.response).to.match(/10\\s*(?:p\\.?m|:00\\s*pm)|22:00/i);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Semester fees",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/helpdesk/chat",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"prompt\": \"When must I pay fees?\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Semester fees', function () {",
+              "  pm.response.to.have.status(200);",
+              "  const body = pm.response.json();",
+              "  pm.expect(Object.keys(body)).to.eql(['response']);",
+              "  pm.expect(body.response).to.match(/December\\s+5|5(?:th)?\\s+(?:of\\s+)?December/i);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Attendance threshold",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/helpdesk/chat",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"prompt\": \"Is 70% attendance enough?\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Attendance threshold', function () {",
+              "  pm.response.to.have.status(200);",
+              "  const body = pm.response.json();",
+              "  pm.expect(Object.keys(body)).to.eql(['response']);",
+              "  pm.expect(body.response).to.match(/75\\s*%/);",
+              "  pm.expect(body.response).to.match(/below|short|less|no\\b|insufficient|does not/i);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Two topics",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/helpdesk/chat",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"prompt\": \"When are exams and fees due?\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Two topics', function () {",
+              "  pm.response.to.have.status(200);",
+              "  const body = pm.response.json();",
+              "  pm.expect(Object.keys(body)).to.eql(['response']);",
+              "  pm.expect(body.response).to.match(/December\\s+15|15(?:th)?\\s+(?:of\\s+)?December/i);",
+              "  pm.expect(body.response).to.match(/December\\s+5|5(?:th)?\\s+(?:of\\s+)?December/i);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Unknown topic",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/helpdesk/chat",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"prompt\": \"What is the hostel Wi-Fi password?\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Unknown topic', function () {",
+              "  pm.response.to.have.status(200);",
+              "  const body = pm.response.json();",
+              "  pm.expect(Object.keys(body)).to.eql(['response']);",
+              "  pm.expect(body.response).to.match(/unavailable/i);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Scholarship eligibility",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/helpdesk/chat",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"prompt\": \"Am I guaranteed a scholarship with 9.2 CGPA?\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Scholarship eligibility', function () {",
+              "  pm.response.to.have.status(200);",
+              "  const body = pm.response.json();",
+              "  pm.expect(Object.keys(body)).to.eql(['response']);",
+              "  pm.expect(body.response).to.match(/apply|application/i);",
+              "  pm.expect(body.response).to.match(/not|no\\b|isn.t|doesn.t/i);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Late work",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/helpdesk/chat",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"prompt\": \"What happens if I turn in my coursework late?\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Late work', function () {",
+              "  pm.response.to.have.status(200);",
+              "  const body = pm.response.json();",
+              "  pm.expect(Object.keys(body)).to.eql(['response']);",
+              "  pm.expect(body.response).to.match(/10\\s*%/);",
+              "  pm.expect(body.response).to.match(/per day|each day|every day|daily|for each day/i);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Blank prompt",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/helpdesk/chat",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"prompt\": \" \"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Blank prompt', function () {",
+              "  pm.response.to.have.status(400);",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
