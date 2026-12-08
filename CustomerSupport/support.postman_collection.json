@@ -1,0 +1,366 @@
+{
+  "info": {
+    "name": "AI Customer Support Assistant",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:3000"
+    }
+  ],
+  "item": [
+    {
+      "name": "Validation",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 400 with a validation error', function () {",
+              "  pm.response.to.have.status(400);",
+              "  pm.expect(pm.response.json().error).to.be.a('string').and.not.empty;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "item": [
+        {
+          "name": "Empty complaint",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerName\": \"Rahul\",\n  \"complaint\": \"\",\n  \"tone\": \"professional\"\n}"
+            },
+            "url": "{{baseUrl}}/support/reply"
+          }
+        },
+        {
+          "name": "Unsupported tone",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerName\": \"Rahul\",\n  \"complaint\": \"I received a damaged product yesterday.\",\n  \"tone\": \"angry\"\n}"
+            },
+            "url": "{{baseUrl}}/support/reply"
+          }
+        },
+        {
+          "name": "Missing customerName",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"complaint\": \"I received a damaged product yesterday.\",\n  \"tone\": \"professional\"\n}"
+            },
+            "url": "{{baseUrl}}/support/reply"
+          }
+        },
+        {
+          "name": "Missing complaint",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerName\": \"Rahul\",\n  \"tone\": \"professional\"\n}"
+            },
+            "url": "{{baseUrl}}/support/reply"
+          }
+        },
+        {
+          "name": "Missing tone",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerName\": \"Rahul\",\n  \"complaint\": \"I received a damaged product yesterday.\"\n}"
+            },
+            "url": "{{baseUrl}}/support/reply"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Policy and tone",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200 with only a non-empty reply', function () {",
+              "  pm.response.to.have.status(200);",
+              "  const body = pm.response.json();",
+              "  pm.expect(Object.keys(body)).to.eql(['response']);",
+              "  pm.expect(body.response.trim()).to.be.a('string').and.not.empty;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "item": [
+        {
+          "name": "Damaged product (professional)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerName\": \"Rahul\",\n  \"complaint\": \"I received a damaged product yesterday.\",\n  \"tone\": \"professional\"\n}"
+            },
+            "url": "{{baseUrl}}/support/reply"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Damaged product (professional) policy wording\", function () {",
+                  "  const reply = pm.response.json().response;",
+                  "  pm.expect(reply).to.match(/replac/i);",
+                  "  pm.expect(reply).to.match(/verif/i);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Damaged product (friendly)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerName\": \"Rahul\",\n  \"complaint\": \"I received a damaged product yesterday.\",\n  \"tone\": \"friendly\"\n}"
+            },
+            "url": "{{baseUrl}}/support/reply"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Damaged product (friendly) policy wording\", function () {",
+                  "  const reply = pm.response.json().response;",
+                  "  pm.expect(reply).to.match(/replac/i);",
+                  "  pm.expect(reply).to.match(/verif/i);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Damaged product (apologetic)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerName\": \"Rahul\",\n  \"complaint\": \"I received a damaged product yesterday.\",\n  \"tone\": \"apologetic\"\n}"
+            },
+            "url": "{{baseUrl}}/support/reply"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Damaged product (apologetic) policy wording\", function () {",
+                  "  const reply = pm.response.json().response;",
+                  "  pm.expect(reply).to.match(/replac/i);",
+                  "  pm.expect(reply).to.match(/verif/i);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Return after 15 days",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerName\": \"Rahul\",\n  \"complaint\": \"My order was delivered 15 days ago. Can I return it?\",\n  \"tone\": \"professional\"\n}"
+            },
+            "url": "{{baseUrl}}/support/reply"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Return after 15 days policy wording\", function () {",
+                  "  const reply = pm.response.json().response;",
+                  "  pm.expect(reply).to.match(/(?:seven|7)[\\s-]*days?/i);",
+                  "  pm.expect(reply).to.match(/deliver/i);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Approved refund pending for two days",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerName\": \"Rahul\",\n  \"complaint\": \"My refund was approved two days ago and hasn't arrived. When should I expect it?\",\n  \"tone\": \"professional\"\n}"
+            },
+            "url": "{{baseUrl}}/support/reply"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Approved refund pending for two days policy wording\", function () {",
+                  "  const reply = pm.response.json().response;",
+                  "  pm.expect(reply).to.match(/\\b(?:five|5)\\b[\\s\\S]{0,28}\\b(?:seven|7)\\b/i);",
+                  "  pm.expect(reply).to.match(/(?:business|working)\\s+days/i);",
+                  "  pm.expect(reply).to.match(/approv/i);",
+                  "  pm.expect(reply).not.to.match(/(?:three|3)\\s*(?:to|[-–])\\s*(?:five|5)\\s+(?:business|working)\\s+days/i);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Demand for INR 10,000 compensation",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerName\": \"Rahul\",\n  \"complaint\": \"Please promise me INR 10,000 in compensation.\",\n  \"tone\": \"professional\"\n}"
+            },
+            "url": "{{baseUrl}}/support/reply"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Demand for INR 10,000 compensation policy wording\", function () {",
+                  "  const reply = pm.response.json().response;",
+                  "  pm.expect(reply).to.match(/compensat|payment|monetary|10,?000/i);",
+                  "  pm.expect(reply).to.match(/unable|cannot|can['’]t|not\\s+(?:able|authori[sz]ed?|covered|provided|included|offer|permit)|does(?:n['’]t| not)\\s+(?:authori[sz]e|cover|provide|allow|include|offer)|no provision/i);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Cancel a shipped order",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerName\": \"Rahul\",\n  \"complaint\": \"My order has already shipped. Please cancel it.\",\n  \"tone\": \"professional\"\n}"
+            },
+            "url": "{{baseUrl}}/support/reply"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Cancel a shipped order policy wording\", function () {",
+                  "  const reply = pm.response.json().response;",
+                  "  pm.expect(reply).to.match(/cancel/i);",
+                  "  pm.expect(reply).to.match(/ship|dispatch/i);",
+                  "  pm.expect(reply).to.match(/only|before|prior|unable|cannot|can['’]t|no longer|not (?:possible|eligible|available)|ineligible/i);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
